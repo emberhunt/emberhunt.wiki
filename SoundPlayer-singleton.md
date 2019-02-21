@@ -5,5 +5,5 @@ You can play multiple sounds at the same time and the sounds don't stop playing 
 Usage example:
 
 ```gdscript
-SoundPlayer.play(load("res://path/to/sound.wav"))
+SoundPlayer.play(preload("res://path/to/sound.wav"))
 ```
