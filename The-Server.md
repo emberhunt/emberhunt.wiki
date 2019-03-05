@@ -1,4 +1,3 @@
-# The Server
 The server is a big part of this game, and here you will learn how it works.
 
 ## Launching
