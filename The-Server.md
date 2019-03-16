@@ -95,7 +95,7 @@ The client will also send a request to join the lobby world `FortressOfTheDark` 
 
 The server, upon receiving this request, will then add the player data to the dictionary `worlds`.
 
-# The dictionary `worlds`
+### The dictionary `worlds`
 
 There's a variable `worlds` in `MainServer.gd`.
 
@@ -124,9 +124,23 @@ Example:
           "physical_defense" : 4,
           "magic_defense" : 13
         },
-        "inventory" : {}
+        "inventory" : {
+          "0" : "someSword",
+          "4" : "someArmor"
+        }
       }
-    }
+    },
+    "items" : [
+      {
+        "position" : [0.0,0.0],
+        "item_id" : "someSword"
+      },
+      {
+        "position" : [4.0,7.1],
+        "item_id" : "someStaff"
+      }
+    ],
+    "enemies" : []
   }
 }
 ```
@@ -135,3 +149,28 @@ As you can see each player's key is it's unique networking id, which is provided
 
 `lastUpdate` is the amount of time (milliseconds) which has passed from the server initialization to the last time the server received any news from that player.
 
+
+### Fourth step: syncing
+
+Now that you know about the `worlds` dictionary we can go on to the fourth step: _**syncing between players and server**_.
+
+--------------------
+
+#### Client-side
+
+The client sends the player's motion to the server every frame.
+
+When the server received player's motion, it does these checks:
+* Check if the player didn't move through walls. If they did, the server will ignore the RPC
+* Check if the player didn't move faster than their character speed allows. We take the time difference between this and the last RPC from that player and multiply it by the maximum speed that character can run in. If the traveled distance is bigger that that, the server will ignore the RPC.
+* Check if the player didn't try to teleport (maximum distance traveled per rpc is 100)
+
+If all checks are passed, the server will update the `worlds` dictionary with the new position.
+
+-----------------------
+
+#### Server-side
+
+The server will send each player in a each world the data about that world from dictionary `worlds` every frame.
+
+The clients will then overwrite all local positions and stuff with the data from the server.
