@@ -113,14 +113,25 @@ Example:
         "lastUpdate" : 51285,
         "stats" : {
           "class" : "Knight",
-          "" : "",
-          "" : "",
-          "" : "",
-          "" : "",
-          "" : "",
-        }
+          "level" : 7,
+          "experience" : 152,
+          "max_hp" : 220,
+          "max_mp" : 175,
+          "strength" : 5,
+          "agility" : 11,
+          "magic" : 2,
+          "luck" : 4,
+          "physical_defense" : 4,
+          "magic_defense" : 13
+        },
+        "inventory" : {}
       }
     }
   }
 }
 ```
+
+As you can see each player's key is it's unique networking id, which is provided by Godot.
+
+`lastUpdate` is the amount of time (milliseconds) which has passed from the server initialization to the last time the server received any news from that player.
+
