@@ -130,16 +130,16 @@ Example:
         }
       }
     },
-    "items" : [
-      {
+    "items" : {
+      "0" : {
         "position" : [0.0,0.0],
         "item_id" : "someSword"
       },
-      {
+      "1" : {
         "position" : [4.0,7.1],
         "item_id" : "someStaff"
       }
-    ],
+    },
     "enemies" : []
   }
 }
