@@ -133,11 +133,13 @@ Example:
     "items" : {
       "0" : {
         "position" : [0.0,0.0],
-        "item_id" : "someSword"
+        "item_id" : "someSword",
+        "quantity" : 1
       },
       "1" : {
         "position" : [4.0,7.1],
-        "item_id" : "someStaff"
+        "item_id" : "someStaff",
+        "quantity" : 7
       }
     },
     "enemies" : []
