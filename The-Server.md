@@ -125,8 +125,8 @@ Example:
           "magic_defense" : 13
         },
         "inventory" : {
-          "0" : "someSword",
-          "4" : "someArmor"
+          "0" : {"item_id" : "someSword", "quantity" : 1},
+          "4" : {"item_id" : "someArmor", "quantity" : 1}
         }
       }
     },
