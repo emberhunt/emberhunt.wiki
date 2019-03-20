@@ -1,5 +1,5 @@
 Welcome to the Emberhunt documentation!
 
-## [How our networking works](../The-Server)
+## [How our networking works](../wiki/The-Server)
 
-## [Playing sounds](../SoundPlayer-Singleton)
+## [Playing sounds](../wiki/SoundPlayer-Singleton)
