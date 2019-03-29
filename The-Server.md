@@ -8,11 +8,11 @@ To launch the game as server you must launch the scene `MainServer.tscn` (in `re
 
 ![](https://i.imgur.com/qLJmud8.png)
 
-Or you can go to `Project Settings` -> `Application` -> `Run` and edit the `Main Scene`. **But then don't forget to change it back after you're done.**
+Or you can export the game with the `server` export template, and then launch it.
 
 ## Exporting
 
-There's an export preset named `server` which will export the game in server mode, but before exporting you must change the `Main Scene` for it to export the server, not the normal game. **Don't forget to change it back later.**
+There's an export preset named `server` which will export the game in server mode. **You don't need to change the main scene before exporting anymore.**
 
 ## Data storing
 
