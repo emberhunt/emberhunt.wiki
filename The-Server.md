@@ -14,6 +14,12 @@ Or you can export the game with the `server` export template, and then launch it
 
 There's an export preset named `server` which will export the game in server mode. **You don't need to change the main scene before exporting anymore.**
 
+## Enabling commands
+
+_Note that this only works on linux._
+
+To be able to execute commands from the server, you must copy the `launch` and `sendCommands` files from `export_templates` to the same directory as your exported server. Then launch the server by executing `launch`.
+
 ## Data storing
 
 The data is stored in `user://serverData`. You can read where to find `user://` [here](https://docs.godotengine.org/en/3.0/tutorials/io/data_paths.html#user-path-persistent-data).
@@ -176,3 +182,4 @@ If all checks are passed, the server will update the `worlds` dictionary with th
 The server will send each player in a each world the data about that world from dictionary `worlds` every frame.
 
 The clients will then overwrite all local positions and stuff with the data from the server.
+***
