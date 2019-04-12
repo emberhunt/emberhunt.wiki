@@ -129,7 +129,7 @@ Example:
           "luck" : 4,
           "physical_defense" : 4,
           "magic_defense" : 13,
-          "inventorySlots" : 20,
+          "inventorySlots" : 20
         },
         "inventory" : {
           "0" : {"item_id" : "someSword", "quantity" : 1},
