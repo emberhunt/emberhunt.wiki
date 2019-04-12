@@ -128,9 +128,9 @@ Example:
           "magic" : 2,
           "luck" : 4,
           "physical_defense" : 4,
-          "magic_defense" : 13,
-          "inventorySlots" : 20
+          "magic_defense" : 13
         },
+        "inventorySlots" : 20,
         "inventory" : {
           "0" : {"item_id" : "someSword", "quantity" : 1},
           "4" : {"item_id" : "someArmor", "quantity" : 1}
