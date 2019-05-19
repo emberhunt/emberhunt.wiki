@@ -18,7 +18,7 @@ There's an export preset named `server` which will export the game in server mod
 
 _Note that this only works on linux._
 
-To be able to execute commands from the server, you must copy the `launch` and `sendCommands` files from `export_templates` to the same directory as your exported server. Then launch the server by executing `launch`.
+To be able to execute commands from the server, you must copy the `launch` and `sendCommands` files from `exporting` to the same directory as your exported server. Then launch the server by executing `launch`.
 
 ## Data storing
 
