@@ -20,7 +20,7 @@ _Note that this only works on linux._
 
 To be able to execute commands from the server, you must copy the `launch` and `sendCommands` files from `exporting/` to the same directory as your exported server. Then launch the server by executing `launch`.
 
-## Data storing
+## Server-side data storing
 
 The data is stored in `user://serverData`. You can read where to find `user://` [here](https://docs.godotengine.org/en/3.0/tutorials/io/data_paths.html#user-path-persistent-data).
 
