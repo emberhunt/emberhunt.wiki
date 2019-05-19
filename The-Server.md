@@ -172,7 +172,7 @@ The client sends the player's motion to the server every frame.
 When the server received player's motion, it does these checks:
 * Check if the player didn't move through walls. If they did, the server will ignore the RPC
 * Check if the player didn't move faster than their character speed allows. We take the time difference between this and the last RPC from that player and multiply it by the maximum speed that character can run in. If the traveled distance is bigger that that, the server will ignore the RPC.
-* Check if the player didn't try to teleport (maximum distance traveled per rpc is 100)
+* Check if the player didn't try to teleport (maximum distance traveled per rpc is 50 pixels)
 
 If all checks are passed, the server will update the `worlds` dictionary with the new position.
 
