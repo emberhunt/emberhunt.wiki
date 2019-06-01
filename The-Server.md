@@ -107,52 +107,7 @@ There's a variable `worlds` in `MainServer.gd`.
 
 This is where all the data about current worlds and players playing is stored.
 
-Example:
-
-```json
-{
-  "SomeWorldName" : {
-    "players" : {
-      "156664108552" : {
-        "position" : [17.0,11.7],
-        "nickname" : "SuperSteve",
-        "lastUpdate" : 51285,
-        "stats" : {
-          "class" : "Knight",
-          "level" : 7,
-          "experience" : 152,
-          "max_hp" : 220,
-          "max_mp" : 175,
-          "strength" : 5,
-          "agility" : 11,
-          "magic" : 2,
-          "luck" : 4,
-          "physical_defense" : 4,
-          "magic_defense" : 13
-        },
-        "inventorySlots" : 20,
-        "inventory" : {
-          "0" : {"item_id" : "someSword", "quantity" : 1},
-          "4" : {"item_id" : "someArmor", "quantity" : 1}
-        }
-      }
-    },
-    "items" : {
-      "0" : {
-        "position" : [0.0,0.0],
-        "item_id" : "someSword",
-        "quantity" : 1
-      },
-      "1" : {
-        "position" : [4.0,7.1],
-        "item_id" : "someStaff",
-        "quantity" : 7
-      }
-    },
-    "enemies" : []
-  }
-}
-```
+Example: [example](https://github.com/emberhunt/emberhunt/wiki/Examples-of-dictionaries-and-scene-trees-that-are-generated-at-runtime#worlds-serverscriptsmainservergd)
 
 As you can see each player's key is it's unique networking id, which is provided by Godot.
 
