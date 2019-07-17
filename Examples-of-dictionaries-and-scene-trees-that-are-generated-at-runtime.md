@@ -2,18 +2,21 @@ Sometimes it really helps to see what a scene tree or a dictionary looks like wh
 
 ## `worlds` _([server/scripts/MainServer.gd](https://github.com/emberhunt/emberhunt/blob/master/server/scripts/MainServer.gd))_
 
-```json
+```
 {
   "SomeWorldName" : {
     "players" : {
-      "156664108552" : {
-        "position" : [17.0,11.7],
-        "nickname" : "Steve",
-        "lastUpdate" : 51285,
+      156664108552 : { # <- The key is the player ID given by Godot itself
+        "position" : Vector2(17.0, 11.7),
+        "nickname" : "SuperSteve",
+        "joined" : 51285, # <- milliseconds since the server launch
+        "deltas_sum" : 85155, <- seconds
         "stats" : {
           "class" : "Knight",
           "level" : 7,
           "experience" : 152,
+          "hp" : 220,
+          "mp" : 145,
           "max_hp" : 220,
           "max_mp" : 175,
           "strength" : 5,
@@ -24,24 +27,22 @@ Sometimes it really helps to see what a scene tree or a dictionary looks like wh
           "magic_defense" : 13
         },
         "inventory" : {
-          "0" : {"item_id" : "someSword", "quantity" : 1},
-          "4" : {"item_id" : "someArmor", "quantity" : 1}
+          "0" : {"item_id" : "someSword", "quantity" : ""}, # <- Items that are not stackable, always have a quantity "" (empty string)
+          "4" : {"item_id" : "someArmor", "quantity" : ""}
         }
       }
     },
-    "bags" : [
-      {
-        "position" : [0.0,0.0],
-        "items" : [
-          {
-            "item_id" : "someSword",
-            "quantity" : 1
-          }
-        ]
+    "bags" : {
+      Vector2(0.0,0.0) : {
+      	items : {
+      	  "0" : {"item_id" : "someSword", "quantity" : ""},
+	  "1" : {"item_id" : "health_potion", "quantity" : 3}
+      	},
+      	"player" : 156664108552 # this is optional, if it's defined, only this player will be able to see/pickup bag
       }
-    ],
-    "enemies" : [],
-    "npc" : []
+    },
+    "enemies" : {},
+    "npc" : {}
   }
 }
 ```
