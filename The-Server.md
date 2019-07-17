@@ -12,13 +12,7 @@ Or you can export the game with the `server` export template, and then launch it
 
 ## Exporting
 
-There's an export preset named `server` which will export the game in server mode. **You don't need to change the main scene before exporting anymore.**
-
-## Enabling commands
-
-_Note that this only works on linux._
-
-To be able to execute commands from the server, you must copy the `launch` and `sendCommands` files from `exporting/` to the same directory as your exported server. Then launch the server by executing `launch`.
+There's an export preset named `server` which will export the game in server mode.
 
 ## Server-side data storing
 
@@ -79,8 +73,6 @@ The Server will check if the nickname is free. If it is, a new account will be r
 
 If user types an `UUID`, it will be sent to server and it will check if any account with that `UUID` exists, if so, it will return `true`, and the client will store that `UUID` in the savefile.
 
-From now on, almost all RPCs will have the user's UUID as the first argument, to make sure that the sender has rights to that account.
-
 ### Second step: request character data (client)
 
 The client will then send a RPC `send_character_data` to the server, and the server will then return the contents of `user://serverData/<hashed uuid>/data.json`. This data includes:
@@ -91,7 +83,7 @@ Upon receiving this information, the client will then store it in `Global.gd` (`
 
 ### Third step: joining a world
 
-Once the user chooses a character, `Global.charID` will be defined with the selected chars ID. Now you can access the chosen character's data like this:
+Once the user chooses a character, `Global.charID` will be defined with the selected character's ID. Now you can access the chosen character's data like this:
 
 ```gdscript
 Global.charactersData[Global.charID]
@@ -122,14 +114,9 @@ Now that you know about the `worlds` dictionary we can go on to the fourth step:
 
 #### Client-side
 
-The client sends the player's motion to the server every frame.
+The client sends the player's input to the server every frame.
 
-When the server received player's motion, it does these checks:
-* Check if the player didn't move through walls. If they did, the server will ignore the RPC
-* Check if the player didn't move faster than their character speed allows. We take the time difference between this and the last RPC from that player and multiply it by the maximum speed that character can run in. If the traveled distance is bigger that that, the server will ignore the RPC.
-* Check if the player didn't try to teleport (maximum distance traveled per rpc is 50 pixels)
-
-If all checks are passed, the server will update the `worlds` dictionary with the new position.
+The Server then will move the player and update the `worlds` dictionary.
 
 -----------------------
 
