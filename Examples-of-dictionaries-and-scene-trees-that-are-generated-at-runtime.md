@@ -1,4 +1,4 @@
-Sometimes it really helps to see what an scene tree or a dictionary looks like when it is used. It can become very confusing when it is generated at runtime, so here are the examples of the most important/most used scene trees and dictionaries that are generated at runtime:
+Sometimes it really helps to see what a scene tree or a dictionary looks like when it is used. It can become very confusing when it is generated at runtime, so here are the examples of the most important/most used scene trees and dictionaries that are generated at runtime:
 
 ## `worlds` _([server/scripts/MainServer.gd](https://github.com/emberhunt/emberhunt/blob/master/server/scripts/MainServer.gd))_
 
